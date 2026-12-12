@@ -1,0 +1,10 @@
+/vscode/
+/VSCode-*/
+/NirvanaIDE-*/
+/upstream/.commit
+node_modules/
+sentinel-out/
+ui-report/
+test-results/
+*.vsix
+.DS_Store

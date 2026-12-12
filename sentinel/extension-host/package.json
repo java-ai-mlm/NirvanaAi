@@ -1,0 +1,10 @@
+{
+  "name": "nirvana-sentinel-host",
+  "displayName": "Nirvana Sentinel (test host)",
+  "version": "0.0.0",
+  "publisher": "nirvana",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  }
+}

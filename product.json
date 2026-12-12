@@ -1,0 +1,61 @@
+{
+  "nameShort": "NirvanaIDE",
+  "nameLong": "NirvanaIDE",
+  "applicationName": "nirvana-ide",
+  "dataFolderName": ".nirvana-ide",
+  "sharedDataFolderName": ".nirvana-ide-shared",
+  "win32MutexName": "nirvanaide",
+  "win32TunnelServiceMutex": "nirvanaide-tunnelservice",
+  "win32TunnelMutex": "nirvanaide-tunnel",
+  "darwinProfileUUID": "8B1C2F4E-5A3D-4E7B-9C61-2D0E8F7A4B13",
+  "darwinProfilePayloadUUID": "3E9A7D21-6C4B-4F8E-A1D5-7B2C9E0F6A48",
+  "linuxDesktopName": "dev.nirvanaide.NirvanaIDE",
+  "licenseFileName": "LICENSE.txt",
+  "agentsTelemetryAppName": "nirvana-agents",
+  "builtInExtensionsEnabledWithAutoUpdates": [],
+  "onboardingThemes": [
+    { "id": "nirvana-dark", "label": "Nirvana Dark", "themeId": "Nirvana Dark", "type": "dark" },
+    { "id": "nirvana-dim", "label": "Nirvana Dim", "themeId": "Nirvana Dim", "type": "dark" },
+    { "id": "nirvana-light", "label": "Nirvana Light", "themeId": "Nirvana Light", "type": "light" },
+    { "id": "nirvana-hc-dark", "label": "Nirvana High Contrast Dark", "themeId": "Nirvana High Contrast Dark", "type": "hcDark" },
+    { "id": "nirvana-hc-light", "label": "Nirvana High Contrast Light", "themeId": "Nirvana High Contrast Light", "type": "hcLight" }
+  ],
+  "licenseName": "MIT",
+  "licenseUrl": "https://github.com/nirvana-ide/nirvana-ide/blob/main/LICENSE",
+  "serverLicenseUrl": "https://github.com/nirvana-ide/nirvana-ide/blob/main/LICENSE",
+  "serverApplicationName": "nirvana-ide-server",
+  "serverDataFolderName": ".nirvana-ide-server",
+  "tunnelApplicationName": "nirvana-ide-tunnel",
+  "win32DirName": "NirvanaIDE",
+  "win32NameVersion": "NirvanaIDE",
+  "win32RegValueName": "NirvanaIDE",
+  "win32x64AppId": "{{AB6DA992-A74F-437E-A0E4-AE80D0AD8DCE}",
+  "win32arm64AppId": "{{6075AE01-7083-4FE3-9CD3-371F0A94AB57}",
+  "win32x64UserAppId": "{{12472D2B-C306-47E3-BC95-ACFE4F472AA7}",
+  "win32arm64UserAppId": "{{F5E38C03-5F88-4DD4-95DB-32DBB1854245}",
+  "win32AppUserModelId": "NirvanaIDE.NirvanaIDE",
+  "win32ShellNameShort": "N&irvanaIDE",
+  "darwinBundleIdentifier": "dev.nirvanaide.NirvanaIDE",
+  "linuxIconName": "nirvana-ide",
+  "urlProtocol": "nirvana-ide",
+  "reportIssueUrl": "https://github.com/nirvana-ide/nirvana-ide/issues/new",
+  "documentationUrl": "https://docs.nirvanaide.dev",
+  "releaseNotesUrl": "https://docs.nirvanaide.dev/releases",
+  "enableTelemetry": false,
+  "extensionsGallery": {
+    "serviceUrl": "https://open-vsx.org/vscode/gallery",
+    "itemUrl": "https://open-vsx.org/vscode/item",
+    "extensionUrlTemplate": "https://open-vsx.org/vscode/gallery/{publisher}/{name}/latest",
+    "controlUrl": "",
+    "nlsBaseUrl": ""
+  },
+  "linkProtectionTrustedDomains": [
+    "https://open-vsx.org",
+    "https://nirvanaide.dev",
+    "https://docs.nirvanaide.dev"
+  ],
+  "nirvana": {
+    "release": "release_base_1.0",
+    "channel": "stable"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "name": "nirvana-theme-editor",
+  "displayName": "Nirvana Theme Editor",
+  "description": "Create and edit color themes visually: live preview, contrast checks, palette from seed colors, export and one-click install.",
+  "version": "1.0.0",
+  "publisher": "nirvana",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "nirvana.themeEditor.open",
+        "title": "Open Theme Editor (Current Theme)",
+        "category": "Nirvana",
+        "icon": "$(paintcan)"
+      },
+      {
+        "command": "nirvana.themeEditor.editTheme",
+        "title": "Edit a Copy of an Installed Theme\u2026",
+        "category": "Nirvana"
+      },
+      {
+        "command": "nirvana.themeEditor.newFromSeed",
+        "title": "New Theme from Seed Color\u2026",
+        "category": "Nirvana"
+      },
+      {
+        "command": "nirvana.themeEditor.import",
+        "title": "Import Color Theme (JSON)\u2026",
+        "category": "Nirvana"
+      },
+      {
+        "command": "nirvana.themeEditor.exportCurrent",
+        "title": "Export Current Color Theme (JSON)\u2026",
+        "category": "Nirvana"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "nirvana.themeEditor.open"
+        },
+        {
+          "command": "nirvana.themeEditor.editTheme"
+        },
+        {
+          "command": "nirvana.themeEditor.newFromSeed"
+        },
+        {
+          "command": "nirvana.themeEditor.import"
+        },
+        {
+          "command": "nirvana.themeEditor.exportCurrent"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Nirvana Theme Editor",
+      "properties": {
+        "nirvana.themeEditor.livePreview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Apply theme edits to the whole IDE while the Theme Editor is open. Your own color customizations are restored when the editor closes."
+        }
+      }
+    }
+  }
+}

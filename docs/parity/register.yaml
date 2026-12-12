@@ -1,0 +1,40 @@
+# Feature parity register. Sentinel measures `score` (0-100); humans set `target`.
+# status: shipped | partial | planned
+schema: 1
+updated: 2026-12-12
+features:
+  # --- VS Code (Code - OSS) baseline: shipped in release_base_1.0 ---
+  - { id: vsc.editor, source: vscode, name: "Editor: multi-cursor, folding, minimap, sticky scroll", target: release_base_1.0, status: shipped }
+  - { id: vsc.search, source: vscode, name: "Search and replace across workspace", target: release_base_1.0, status: shipped }
+  - { id: vsc.git, source: vscode, name: "Source control (Git) view, diff, merge editor", target: release_base_1.0, status: shipped }
+  - { id: vsc.terminal, source: vscode, name: "Integrated terminal with shell integration", target: release_base_1.0, status: shipped }
+  - { id: vsc.debug, source: vscode, name: "Debugger UI (DAP), JS debugger", target: release_base_1.0, status: shipped }
+  - { id: vsc.tasks, source: vscode, name: "Tasks and problem matchers", target: release_base_1.0, status: shipped }
+  - { id: vsc.settings, source: vscode, name: "Settings, keybindings, profiles", target: release_base_1.0, status: shipped }
+  - { id: vsc.extensions, source: vscode, name: "Extensions (Open VSX gallery)", target: release_base_1.0, status: shipped }
+  - { id: vsc.notebooks, source: vscode, name: "Notebook editor", target: release_base_1.0, status: shipped }
+  - { id: vsc.themes, source: vscode, name: "Color, file icon and product icon themes", target: release_base_1.0, status: shipped }
+  - { id: vsc.remote-ssh, source: vscode, name: "Remote over SSH (open implementation)", target: "1.1", status: planned }
+  - { id: vsc.devcontainers, source: vscode, name: "Dev Containers (open implementation)", target: "1.1", status: planned }
+  - { id: vsc.settings-sync, source: vscode, name: "Settings Sync (Nirvana Sync)", target: "2.1", status: planned }
+  - { id: vsc.live-share, source: vscode, name: "Live collaboration (evaluate Eclipse Open Collaboration Tools)", target: "2.x", status: planned }
+  # --- NirvanaIDE additions ---
+  - { id: nir.theme-editor, source: nirvana, name: "Visual Theme Editor with live preview and contrast audit", target: release_base_1.0, status: shipped }
+  # --- Jupyter ---
+  - { id: jup.notebooks, source: jupyter, name: "Kernels, variables, data viewer, plots, export", target: release_base_1.0, status: shipped, note: "via Open VSX Jupyter + Python extensions" }
+  - { id: jup.ai, source: jupyter, name: "AI in notebooks (generate cell, explain error)", target: "1.2", status: planned }
+  # --- Cursor ---
+  - { id: cur.tab, source: cursor, name: "Tab and next-edit autocomplete", target: "1.2", status: planned }
+  - { id: cur.chat, source: cursor, name: "Chat, inline edit, apply-as-diff", target: "1.2", status: planned }
+  - { id: cur.index, source: cursor, name: "Codebase indexing and @-context", target: "1.3", status: planned }
+  - { id: cur.agent, source: cursor, name: "Agent, Plan mode, rules, checkpoints", target: "1.4", status: planned }
+  - { id: cur.mcp, source: cursor, name: "MCP servers", target: "2.0", status: planned }
+  - { id: cur.review, source: cursor, name: "AI code review on pull requests", target: "2.1", status: planned }
+  - { id: cur.parallel, source: cursor, name: "Parallel and background agents", target: "3.0", status: planned }
+  # --- IntelliJ IDEA ---
+  - { id: ij.refactor-core, source: intellij, name: "Java rename, extract, inline, move", target: "1.1", status: planned }
+  - { id: ij.local-history, source: intellij, name: "Local history", target: "1.1", status: planned }
+  - { id: ij.inspections, source: intellij, name: "Inspections and quick-fixes", target: "2.1", status: planned }
+  - { id: ij.spring, source: intellij, name: "Spring and JPA awareness", target: "2.1", status: planned }
+  - { id: ij.database, source: intellij, name: "Database tools", target: "2.2", status: planned }
+  - { id: ij.profiler, source: intellij, name: "HTTP client, profiler, heap and thread analysis", target: "2.3", status: planned }

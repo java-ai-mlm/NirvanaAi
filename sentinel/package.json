@@ -1,0 +1,16 @@
+{
+  "name": "nirvana-sentinel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Nirvana Sentinel: independent test, parity and release-readiness tool for NirvanaIDE.",
+  "type": "module",
+  "scripts": {
+    "audit": "node checks/brand-audit.mjs",
+    "host": "node run-extension-tests.mjs",
+    "ui": "playwright test -c ui"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@vscode/test-electron": "^3.1.0"
+  }
+}

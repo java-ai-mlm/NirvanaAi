@@ -1,0 +1,15 @@
+diff --git a/src/vs/workbench/contrib/chat/browser/chat.shared.contribution.ts b/src/vs/workbench/contrib/chat/browser/chat.shared.contribution.ts
+index 10336f08..0aa30906 100644
+--- a/src/vs/workbench/contrib/chat/browser/chat.shared.contribution.ts
++++ b/src/vs/workbench/contrib/chat/browser/chat.shared.contribution.ts
+@@ -2454,8 +2454,8 @@ configurationRegistry.registerConfiguration({
+ 		},
+ 		[ChatAIDisabledSettingId]: {
+ 			type: 'boolean',
+-			description: nls.localize('chat.disableAIFeatures', "Disable and hide built-in AI features provided by GitHub Copilot, including chat and inline suggestions."),
+-			default: false,
++			description: nls.localize('chat.disableAIFeatures', "Disable and hide the third-party AI features inherited from Code - OSS (GitHub Copilot). NirvanaIDE's own AI is configured separately."),
++			default: true,
+ 			scope: ConfigurationScope.WINDOW,
+ 		},
+ 		[ChatConfiguration.CopilotCliCommandEnabled]: {

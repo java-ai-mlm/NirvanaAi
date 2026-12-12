@@ -1,0 +1,87 @@
+name: Build and gate
+
+on:
+  push:
+    branches: [main, 'release/**']
+    tags: ['release_base_*', 'v*']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: Unit tests and source audit
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Theme contrast and Theme Editor tests
+        run: |
+          node extensions/nirvana-themes/build-themes.mjs
+          git diff --exit-code extensions/nirvana-themes/themes || (echo "::error::Generated themes are out of date. Run build-themes.mjs and commit." && exit 1)
+          (cd extensions/nirvana-themes && node --test)
+          (cd extensions/nirvana-theme-editor && node --test)
+      - name: Patches apply to the pinned upstream and pass the brand audit
+        run: |
+          scripts/get_repo.sh
+          scripts/prepare.sh
+          node sentinel/checks/brand-audit.mjs vscode
+
+  build:
+    name: Build ${{ matrix.platform }}-${{ matrix.arch }}
+    needs: unit
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, platform: linux, arch: x64, bin: 'NirvanaIDE-linux-x64/nirvana-ide', app: 'NirvanaIDE-linux-x64/resources/app' }
+          - { os: macos-14, platform: darwin, arch: arm64, bin: 'NirvanaIDE-darwin-arm64/NirvanaIDE.app/Contents/MacOS/NirvanaIDE', app: 'NirvanaIDE-darwin-arm64/NirvanaIDE.app/Contents/Resources/app' }
+          - { os: windows-2022, platform: win32, arch: x64, bin: 'NirvanaIDE-win32-x64/NirvanaIDE.exe', app: 'NirvanaIDE-win32-x64/resources/app' }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Fetch pinned Code - OSS
+        run: scripts/get_repo.sh
+      - uses: actions/setup-node@v4
+        with: { node-version-file: vscode/.nvmrc }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Linux build dependencies
+        if: matrix.platform == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y libx11-dev libxkbfile-dev libsecret-1-dev libkrb5-dev xvfb
+      - name: Build NirvanaIDE
+        env: { NODE_OPTIONS: --max-old-space-size=8192 }
+        run: scripts/build.sh ${{ matrix.platform }} ${{ matrix.arch }}
+      - name: Sentinel brand audit (packaged app)
+        run: node sentinel/checks/brand-audit.mjs "${{ matrix.app }}"
+      - name: Sentinel extension-host and UI gate
+        env:
+          NIRVANA_BIN: ${{ github.workspace }}/${{ matrix.bin }}
+          SENTINEL_OUT: ${{ github.workspace }}/sentinel-out
+        run: |
+          mkdir -p "$SENTINEL_OUT"
+          cd sentinel && npm ci && npx playwright install-deps chromium >/dev/null 2>&1 || true
+          if [ "${{ matrix.platform }}" = "linux" ]; then RUN="xvfb-run -a"; else RUN=""; fi
+          $RUN node run-extension-tests.mjs 2>&1 | tee "$SENTINEL_OUT/extension-host.log"
+          $RUN npx playwright test -c ui 2>&1 | tee "$SENTINEL_OUT/ui.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sentinel-${{ matrix.platform }}-${{ matrix.arch }}
+          path: sentinel-out
+      - name: Archive build
+        run: |
+          if [ "${{ matrix.platform }}" = "win32" ]; then 7z a "NirvanaIDE-${{ matrix.platform }}-${{ matrix.arch }}.zip" "NirvanaIDE-${{ matrix.platform }}-${{ matrix.arch }}" >/dev/null
+          else tar czf "NirvanaIDE-${{ matrix.platform }}-${{ matrix.arch }}.tar.gz" "NirvanaIDE-${{ matrix.platform }}-${{ matrix.arch }}"; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NirvanaIDE-${{ matrix.platform }}-${{ matrix.arch }}
+          path: NirvanaIDE-${{ matrix.platform }}-${{ matrix.arch }}.*

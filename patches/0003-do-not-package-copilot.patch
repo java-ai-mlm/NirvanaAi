@@ -1,0 +1,14 @@
+diff --git a/build/lib/extensions.ts b/build/lib/extensions.ts
+index 98796806..63e4dbe3 100644
+--- a/build/lib/extensions.ts
++++ b/build/lib/extensions.ts
+@@ -584,7 +584,8 @@ export function getSharedExtensionDependencyStream(folder: string, destination:
+  */
+ export function packageCopilotExtensionStream(): Stream {
+ 	const extensionPath = path.join(root, 'extensions', 'copilot');
+-	if (!fs.existsSync(extensionPath)) {
++	// NirvanaIDE: GitHub Copilot is not shipped; Nirvana AI replaces it from 1.2. Opt in with NIRVANA_SHIP_COPILOT=1.
++	if (!fs.existsSync(extensionPath) || process.env['NIRVANA_SHIP_COPILOT'] !== '1') {
+ 		return Readable.from([]);
+ 	}
+ 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5B5FE8"/>
+      <stop offset="0.55" stop-color="#4A7BE0"/>
+      <stop offset="1" stop-color="#22B8A8"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E4ECFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="208" fill="url(#bg)"/>
+  <!-- Lotus: centre petal, two side petals, two low petals -->
+  <g fill="url(#petal)">
+    <path d="M512 214 C600 320 624 452 512 640 C400 452 424 320 512 214 Z"/>
+    <path d="M512 640 C430 520 370 430 262 392 C246 512 316 616 512 640 Z" opacity="0.92"/>
+    <path d="M512 640 C594 520 654 430 762 392 C778 512 708 616 512 640 Z" opacity="0.92"/>
+    <path d="M512 652 C392 664 286 628 206 560 C236 668 360 724 512 700 Z" opacity="0.78"/>
+    <path d="M512 652 C632 664 738 628 818 560 C788 668 664 724 512 700 Z" opacity="0.78"/>
+  </g>
+  <!-- Code brackets under the lotus -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" opacity="0.95">
+    <path d="M404 762 L356 800 L404 838"/>
+    <path d="M620 762 L668 800 L620 838"/>
+  </g>
+</svg>

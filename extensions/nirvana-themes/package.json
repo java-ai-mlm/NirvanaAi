@@ -1,0 +1,26 @@
+{
+  "name": "nirvana-themes",
+  "displayName": "Nirvana Themes",
+  "description": "Built-in NirvanaIDE color themes: Dark, Dim, Light and two high-contrast themes.",
+  "version": "1.0.0",
+  "publisher": "nirvana",
+  "license": "MIT",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "configurationDefaults": {
+      "workbench.colorTheme": "Nirvana Dark",
+      "workbench.preferredDarkColorTheme": "Nirvana Dark",
+      "workbench.preferredLightColorTheme": "Nirvana Light",
+      "workbench.preferredHighContrastColorTheme": "Nirvana High Contrast Dark",
+      "workbench.preferredHighContrastLightColorTheme": "Nirvana High Contrast Light"
+    },
+    "themes": [
+      { "id": "Nirvana Dark", "label": "Nirvana Dark", "uiTheme": "vs-dark", "path": "./themes/nirvana-dark-color-theme.json" },
+      { "id": "Nirvana Dim", "label": "Nirvana Dim", "uiTheme": "vs-dark", "path": "./themes/nirvana-dim-color-theme.json" },
+      { "id": "Nirvana Light", "label": "Nirvana Light", "uiTheme": "vs", "path": "./themes/nirvana-light-color-theme.json" },
+      { "id": "Nirvana High Contrast Dark", "label": "Nirvana High Contrast Dark", "uiTheme": "hc-black", "path": "./themes/nirvana-hc-dark-color-theme.json" },
+      { "id": "Nirvana High Contrast Light", "label": "Nirvana High Contrast Light", "uiTheme": "hc-light", "path": "./themes/nirvana-hc-light-color-theme.json" }
+    ]
+  }
+}
