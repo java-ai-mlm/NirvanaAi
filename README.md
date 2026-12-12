@@ -62,7 +62,7 @@ longer applies. Each upstream bump is a minor NirvanaIDE release with its own re
 
 ## Placeholders to set before the first public build
 
-- GitHub organization `nirvana-ide/nirvana-ide` in `product.json` (`licenseUrl`, `reportIssueUrl`).
+- GitHub repository is `java-ai-mlm/NirvanaAi` (set in `product.json`: `licenseUrl`, `reportIssueUrl`).
 - Documentation domain `docs.nirvanaide.dev` and bundle ID `dev.nirvanaide.NirvanaIDE`.
 - Code-signing certificates (Windows Authenticode, Apple Developer ID and notarization) for release builds.
 
