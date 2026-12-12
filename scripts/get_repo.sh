@@ -2,8 +2,11 @@
 # Fetch the pinned Code - OSS release into ./vscode (shallow clone).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-TAG="$(node -p "require('$ROOT/upstream/stable.json').tag")"
-REPO="$(node -p "require('$ROOT/upstream/stable.json').repository")"
+# Read the pin with a path relative to $ROOT: on Windows (Git Bash) $ROOT is a POSIX path
+# like /d/a/repo that native Node cannot open when it is embedded in a script string.
+pin() { (cd "$ROOT" && node -p "JSON.parse(require('fs').readFileSync('upstream/stable.json', 'utf8'))['$1']"); }
+TAG="$(pin tag)"
+REPO="$(pin repository)"
 DEST="${1:-$ROOT/vscode}"
 
 if [ -d "$DEST/.git" ]; then

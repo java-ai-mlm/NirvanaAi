@@ -24,11 +24,13 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => { await app?.close(); });
 
+// Quick Open (Ctrl/Cmd+P) starts empty: type a file name to open a file, or '>' + a command name.
 const palette = async (text) => {
-	await win.keyboard.press(process.platform === 'darwin' ? 'Meta+Shift+P' : 'Control+Shift+P');
-	await win.waitForSelector('.quick-input-widget:not([style*="display: none"]) input');
-	await win.keyboard.type(text);
-	await win.waitForTimeout(400);
+	await win.keyboard.press(process.platform === 'darwin' ? 'Meta+P' : 'Control+P');
+	const input = win.locator('.quick-input-widget .quick-input-box input');
+	await input.waitFor({ state: 'visible' });
+	await input.fill(text);
+	await win.locator('.quick-input-list .monaco-list-row').first().waitFor({ state: 'visible', timeout: 15_000 });
 	await win.keyboard.press('Enter');
 };
 
