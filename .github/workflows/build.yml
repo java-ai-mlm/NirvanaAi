@@ -63,6 +63,7 @@ jobs:
       - name: Sentinel brand audit (packaged app)
         run: node sentinel/checks/brand-audit.mjs "${{ matrix.app }}"
       - name: Install Sentinel
+        id: sentinel_install
         run: |
           mkdir -p sentinel-out
           cd sentinel && npm ci
@@ -74,11 +75,13 @@ jobs:
           if [ "${{ matrix.platform }}" = "linux" ]; then RUN="xvfb-run -a"; else RUN=""; fi
           $RUN node run-extension-tests.mjs 2>&1 | tee ../sentinel-out/extension-host.log
       - name: Sentinel UI smoke tests
-        if: always()
+        # Run even if the extension-host suite failed, but only when the app was built and Sentinel installed.
+        if: ${{ !cancelled() && steps.sentinel_install.outcome == 'success' }}
         env:
           NIRVANA_BIN: ${{ github.workspace }}/${{ matrix.bin }}
           SENTINEL_OUT: ${{ github.workspace }}/sentinel-out
         run: |
+          mkdir -p sentinel-out
           cd sentinel
           if [ "${{ matrix.platform }}" = "linux" ]; then RUN="xvfb-run -a"; else RUN=""; fi
           $RUN npx playwright test -c ui 2>&1 | tee ../sentinel-out/ui.log
